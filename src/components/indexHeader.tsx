@@ -37,6 +37,12 @@ export function IndexHeader() {
           >
             About us
           </a>
+          <a
+            href="/chatbot"
+            className="text-[#36454F] hover:text-[#B87333] transition-colors"
+          >
+            Chatbot
+          </a>
 
           <div className="pl-6 flex items-center space-x-4">
             <a

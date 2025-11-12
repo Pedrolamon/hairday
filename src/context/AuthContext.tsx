@@ -10,8 +10,8 @@ export interface AuthContextType {
   user?: User;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
-  isAuth: boolean
-  isLoading: boolean
+  isAuth: boolean;
+  isLoading: boolean;
 }
 
 const DEFAULT_VALUE: AuthContextType = {

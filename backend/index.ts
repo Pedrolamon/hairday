@@ -1,6 +1,8 @@
 import dotenv from "dotenv";
 import express, { Application } from "express";
 import cors from "cors";
+
+//routes
 import authRoutes from "./routes/auth";
 import serviceRoutes from "./routes/service";
 import appointmentRoutes from "./routes/appointment";

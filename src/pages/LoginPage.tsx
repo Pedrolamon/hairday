@@ -40,7 +40,7 @@ export default function LoginPage({ className }: LoginPageProps) {
       navigate("/dashboard")
     } catch (err) {
       if (err instanceof Error) {
-      setError(err.message);
+        setError('Email ou senha incorretos.');
     } else {
       setError('An unexpected error occurred.');
     }

@@ -1,6 +1,8 @@
 "use client";
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+//img
+import LogoAparato from "../assets/LogoAparato.png"
 
 //components
 import { IndexHeader } from '../components/indexHeader';
@@ -87,7 +89,7 @@ export default function Register()
             <div className="p-6 md:p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="flex flex-col items-center text-center">
-                  <h1 className="text-2xl font-bold">Crie sua conta</h1>
+                  <h1 className="text-2xl font-bold">Create your account</h1>
                   <p className="text-muted-foreground text-balance">
                     Sign up for full access
                   </p>
@@ -151,7 +153,7 @@ export default function Register()
                   >
                     <option value="barber">Barber</option>
                     <option value="client">Client</option>
-                    <option value="ADMIN">Administrator</option>
+                  {/*<option value="ADMIN">Administrator</option>*/}
                   </select>
                 </div>
 
@@ -195,11 +197,10 @@ export default function Register()
               </form>
             </div>
             
-            <div className="bg-muted relative hidden md:block">
+            <div className="hidden items-center justify-center md:flex">
               <img
-                src="https://placehold.co/1000x1000/E2E8F0/1E293B?text=Welcome"
+                src={LogoAparato}
                 alt="Imagem de fundo"
-                className="absolute inset-0 h-full w-full object-cover rounded-tr-xl rounded-br-xl dark:brightness-[0.2] dark:grayscale"
               />
             </div>
           </CardContent>

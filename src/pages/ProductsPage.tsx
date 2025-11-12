@@ -113,7 +113,7 @@ const Products = () => {
         <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
           <h2 className="text-3xl font-bold mb-6 text-gray-900 flex items-center gap-2">
             <Pencil className="w-8 h-8" />
-            Gerenciar Produtos
+            Manage Products
           </h2>
 
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
