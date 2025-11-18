@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { PrismaClient, Product } from '@prisma/client';
-import prisma from '../prisma'; // Assumindo que o Prisma Client está inicializado aqui
+import prisma from '../prisma'; 
 import { authenticateJWT, AuthRequest } from '../middleware/auth';
 import { notifyStockLow, notifyStockOut } from "../utils/notificationService";
 

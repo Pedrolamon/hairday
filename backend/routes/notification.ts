@@ -255,10 +255,8 @@ cron.schedule('*/1 * * * *', async () => {
 
         } catch (e: any) {
           if (e.code === 'P2002' && e.meta?.target.includes('appointmentId')) {
-            // Notificação já existe, não faz nada
             console.log(`Notificação para o agendamento ${appointment.id} já existe. Pulando.`);
           } else {
-            // Erro diferente
             console.error('Erro ao criar notificação:', e);
           }
         }

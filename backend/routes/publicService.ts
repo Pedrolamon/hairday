@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import prisma from '../prisma'; // Certifique-se de que o Prisma Client está inicializado aqui
+import prisma from '../prisma';
 import { authenticateJWT, AuthRequest } from '../middleware/auth';
 import { PrismaClient } from '@prisma/client';
 
