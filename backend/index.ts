@@ -28,9 +28,15 @@ const app: Application = express();
 const PORT = process.env.PORT || 4000;
 
 
-app.use(cors());
 app.use(express.json());
 
+app.use(cors({
+  origin: "*",
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+app.options("*", cors()); // Handle preflight
 
 app.use("/api/auth", authRoutes);
 app.use("/api/services", serviceRoutes);
