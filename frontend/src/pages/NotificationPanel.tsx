@@ -10,7 +10,7 @@ interface Notification {
 }
 
 // Sua chave pública VAPID (gerada no backend)
-const VAPID_PUBLIC_KEY = (await api.get('/notifications/vapid-public-key')).data;
+const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY
 
 
 // Função utilitária para converter a chave VAPID (base64 para Uint8Array)

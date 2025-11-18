@@ -109,12 +109,6 @@ router.delete('/history/delete-all', authenticateJWT, async (req: Request & { us
 });
 
 
-// VAPID key pública
-router.get('/vapid-public-key', (_req, res) => {
-  if (!vapidPublicKey) return res.status(500).json({ error: 'Chave pública VAPID não configurada.' });
-  res.send(vapidPublicKey);
-});
-
 // Histórico do usuário
 router.get('/history', authenticateJWT, async (req: Request & { userId?: string }, res: Response) => {
   if (!req.userId) return res.status(401).json({ error: 'Não autenticado' });
