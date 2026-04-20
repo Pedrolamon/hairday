@@ -51,7 +51,7 @@ const Products = () => {
       const res = await api.get(`/products`);
       setProducts(res.data);
     } catch (e) {
-      showMessage('Network error while loading products.', 'error');
+      showMessage('Erro de rede ao carregar produtos.', 'error');
       setProducts([]);
     } finally {
       setLoadingProducts(false);
@@ -64,14 +64,14 @@ const Products = () => {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Are you sure you want to remove this product?')) return;
+    if (!window.confirm('Tem certeza que deseja remover este produto?')) return;
 
     try {
       await api.delete(`/products/${id}`);
-      showMessage('Product removed!', 'success');
+      showMessage('Produto removido!', 'success');
       fetchProducts();
     } catch {
-      showMessage('Network error while removing product.', 'error');
+      showMessage('Erro de rede ao remover produto.', 'error');
     }
   };
 
@@ -84,13 +84,13 @@ const Products = () => {
     try {
       const res = await api[method](url, payload);
       if (res.status >= 200 && res.status < 300) {
-        showMessage(editingId ? 'Product updated!' : 'Product added!', 'success');
+        showMessage(editingId ? 'Produto atualizado!' : 'Produto adicionado!', 'success');
         setForm({ active: true });
         setEditingId(null);
         fetchProducts();
       }
     } catch {
-      showMessage('Network error: Unable to connect to server.', 'error');
+      showMessage('Erro de rede: nao foi possivel conectar ao servidor.', 'error');
     } finally {
       setFormLoading(false);
     }
@@ -113,14 +113,14 @@ const Products = () => {
         <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
           <h2 className="text-3xl font-bold mb-6 text-gray-900 flex items-center gap-2">
             <Pencil className="w-8 h-8" />
-            Manage Products
+            Gerenciar Produtos
           </h2>
 
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <input
               required
               type="text"
-              placeholder="Product Name"
+              placeholder="Nome do produto"
               className="border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500"
               value={form.name || ''}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
@@ -130,7 +130,7 @@ const Products = () => {
               type="number"
               min={0}
               step={0.01}
-              placeholder="Purchase Price"
+              placeholder="Preco de compra"
               className="border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500"
               value={form.price || ''}
               onChange={(e) => setForm((f) => ({ ...f, price: Number(e.target.value) }))}
@@ -139,14 +139,14 @@ const Products = () => {
               required
               type="number"
               min={0}
-              placeholder="Amount"
+              placeholder="Quantidade"
               className="border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500"
               value={form.stock || ''}
               onChange={(e) => setForm((f) => ({ ...f, stock: Number(e.target.value) }))}
             />
             <input
               type="text"
-              placeholder="Category"
+              placeholder="Categoria"
               className="border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500"
               value={form.category || ''}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
@@ -160,7 +160,7 @@ const Products = () => {
                   onChange={(e) => setForm((f) => ({ ...f, active: e.target.checked }))}
                   className="rounded text-blue-600 focus:ring-blue-500"
                 />
-                <span className="text-sm">Active</span>
+                <span className="text-sm">Ativo</span>
               </label>
             </div>
 
@@ -174,7 +174,7 @@ const Products = () => {
                     setEditingId(null);
                   }}
                 >
-                  Cancel
+                  Cancelar
                 </button>
               )}
               <button
@@ -203,13 +203,13 @@ const Products = () => {
               <table className="min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Purchase Price</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock Value</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Active</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Preco de compra</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estoque</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor em Estoque</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categoria</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ativo</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acoes</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
@@ -234,7 +234,7 @@ const Products = () => {
                   {products.length === 0 && !loadingProducts && (
                     <tr>
                       <td colSpan={7} className="px-6 py-4 text-center text-gray-500">
-                        No products found.
+                        Nenhum produto encontrado.
                       </td>
                     </tr>
                   )}

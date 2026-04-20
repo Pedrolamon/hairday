@@ -21,7 +21,7 @@ interface LoginPageProps {
 
 export default function LoginPage({ className }: LoginPageProps) {
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [password, setSenha] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -42,7 +42,7 @@ export default function LoginPage({ className }: LoginPageProps) {
       if (err instanceof Error) {
         setError('Email ou senha incorretos.');
     } else {
-      setError('An unexpected error occurred.');
+      setError('Ocorreu um erro inesperado.');
     }
     } finally {
       setLoading(false);
@@ -59,9 +59,9 @@ export default function LoginPage({ className }: LoginPageProps) {
             <form className="p-6 md:p-8" onSubmit={handleSubmit}>
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col items-center text-center">
-                  <h1 className="text-2xl font-bold">Welcome back</h1>
+                  <h1 className="text-2xl font-bold">Bem-vindo de volta</h1>
                   <p className="text-muted-foreground text-balance">
-                    Access your account
+                    Acesse sua conta
                   </p>
                 </div>
                 {error && (
@@ -82,13 +82,13 @@ export default function LoginPage({ className }: LoginPageProps) {
                 </div>
                 <div className="grid gap-3">
                   <div className="flex items-center">
-                    <Label htmlFor="password">Password</Label>
+                    <Label htmlFor="password">Senha</Label>
                     <a
                       href="#"
                       className="ml-auto text-sm underline-offset-2 hover:underline"
                       onClick={(e) => e.preventDefault()} 
                     >
-                      Forgot your password?
+                      Esqueceu sua senha?
                     </a>
                   </div>
                   <Input
@@ -96,7 +96,7 @@ export default function LoginPage({ className }: LoginPageProps) {
                     type="password"
                     required
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => setSenha(e.target.value)}
                   />
                 </div>
                 <Button
@@ -104,11 +104,11 @@ export default function LoginPage({ className }: LoginPageProps) {
                   className="w-full"
                   disabled={loading}
                 >
-                  {loading ? "Loading..." : "Enter"}
+                  {loading ? "Carregando..." : "Entrar"}
                 </Button>
                 <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
                   <span className="bg-card text-muted-foreground relative z-10 px-2">
-                    Or continue with
+                    Ou continue com
                   </span>
                 </div>
                 <div className="grid grid-cols-3 gap-4">
@@ -119,7 +119,7 @@ export default function LoginPage({ className }: LoginPageProps) {
                         fill="currentColor"
                       />
                     </svg>
-                    <span className="sr-only">Login with Apple</span>
+                    <span className="sr-only">Entrar com Apple</span>
                   </Button>
                   <Button variant="outline" type="button" className="w-full">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-4 h-4">
@@ -128,7 +128,7 @@ export default function LoginPage({ className }: LoginPageProps) {
                         fill="currentColor"
                       />
                     </svg>
-                    <span className="sr-only">Login with Google</span>
+                    <span className="sr-only">Entrar com Google</span>
                   </Button>
                   <Button variant="outline" type="button" className="w-full">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-4 h-4">
@@ -137,14 +137,14 @@ export default function LoginPage({ className }: LoginPageProps) {
                         fill="currentColor"
                       />
                     </svg>
-                    <span className="sr-only">Login with Meta</span>
+                    <span className="sr-only">Entrar com Meta</span>
                   </Button>
                 </div>
                 <div className="text-center text-sm">
-                 Don't have an account?
+                 Não tem uma conta?
                   {" "}
                   <a href="/register" className="underline underline-offset-4">
-                    Register
+                    Cadastrar
                   </a>
                 </div>
               </div>
@@ -155,13 +155,13 @@ export default function LoginPage({ className }: LoginPageProps) {
           </CardContent>
         </Card>
         <div className="text-muted-foreground *:[a]:hover:text-primary text-center text-xs text-balance *:[a]:underline *:[a]:underline-offset-4">
-          By clicking enter, you agree to our
+          Ao clicar em entrar, você concorda com nossos
           {" "}
-          <a href="#" onClick={(e) => e.preventDefault()}>Terms of Service</a>
+          <a href="#" onClick={(e) => e.preventDefault()}>Termos de Serviço</a>
           {" "}
           and
           {" "}
-          <a href="#" onClick={(e) => e.preventDefault()}>Privacy Policy</a>
+          <a href="#" onClick={(e) => e.preventDefault()}>Política de Privacidade</a>
           {" "}
           .
         </div>

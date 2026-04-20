@@ -57,12 +57,12 @@ const LoadingSpinner = ({ size = 20 }: { size?: number }) => (
 );
 
 // Tipos
-type Role = 'ADMIN' | 'BARBER' | 'CLIENT';
+type Perfil = 'ADMIN' | 'BARBER' | 'CLIENT';
 
 interface User {
   id: string;
   name: string;
-  role: Role;
+  role: Perfil;
 }
 
 interface Barber {
@@ -78,7 +78,7 @@ interface DashboardData {
   totalAppointments: number;
   totalSales: number;
   totalProductsSold: number;
-  totalRevenue: number;
+  totalReceita: number;
   appointmentsByDay: Record<string, number>;
   salesByDay: Record<string, number>;
   topServices: TopItemTuple[];
@@ -119,13 +119,13 @@ const AdminDashboard: React.FC = () => {
 
       const res = await api.get('/admin/dashboard', { params, signal });
       setData(res.data);
-      showMessage('Dashboard loaded successfully!', 'success');
+      showMessage('Dashboard carregado com sucesso!', 'success');
     } catch (error: any) {
       if (error?.name === 'CanceledError' || error?.message === 'canceled') {
         return;
       }
       console.error('🚨 Erro ao carregar o dashboard:', error);
-      showMessage(error?.response?.data?.message || error.message || 'An error occurred while loading the dashboard.', 'error');
+      showMessage(error?.response?.data?.message || error.message || 'Ocorreu um erro ao carregar o dashboard.', 'error');
       setData(null);
     } finally {
       setLoading(false);
@@ -141,7 +141,7 @@ const AdminDashboard: React.FC = () => {
   const handleCreateBarber = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBarberName.trim() || !newBarberEmail.trim()) {
-      showMessage('Please fill in all fields.', 'error');
+      showMessage('Preencha todos os campos.', 'error');
       return;
     }
     setActionLoading(true);
@@ -161,10 +161,10 @@ const AdminDashboard: React.FC = () => {
       await fetchAdminDashboard();
       setNewBarberName('');
       setNewBarberEmail('');
-      showMessage('Barber created successfully!', 'success');
+      showMessage('Barbeiro criado com sucesso!', 'success');
     } catch (error: any) {
       console.error('🚨 Erro ao criar o barbeiro:', error);
-      showMessage(error?.response?.data?.message || error.message || 'An error occurred while creating the barber.', 'error');
+      showMessage(error?.response?.data?.message || error.message || 'Ocorreu um erro ao criar o barbeiro.', 'error');
     } finally {
       setActionLoading(false);
     }
@@ -172,18 +172,18 @@ const AdminDashboard: React.FC = () => {
 
 
   const handleEditBarber = async (barber: Barber) => {
-    const newName = window.prompt('New barber name:', barber.name);
-    if (newName === null) return; 
-    const newEmail = window.prompt('New email from the barber:', barber.email);
+    const newNome = window.prompt('Novo nome do barbeiro:', barber.name);
+    if (newNome === null) return; 
+    const newEmail = window.prompt('Novo e-mail do barbeiro:', barber.email);
     if (newEmail === null) return;
     setActionLoading(true);
     try {
-      await api.put(`/admin/barbers/${barber.id}`, { name: newName.trim(), email: newEmail.trim() });
+      await api.put(`/admin/barbers/${barber.id}`, { name: newNome.trim(), email: newEmail.trim() });
       await fetchAdminDashboard();
-      showMessage('Barber updated successfully!', 'success');
+      showMessage('Barbeiro atualizado com sucesso!', 'success');
     } catch (error: any) {
       console.error('Erro ao editar barbeiro:', error);
-      showMessage(error?.response?.data?.message || error.message || 'Error editing barber', 'error');
+      showMessage(error?.response?.data?.message || error.message || 'Erro ao editar barbeiro', 'error');
     } finally {
       setActionLoading(false);
     }
@@ -191,16 +191,16 @@ const AdminDashboard: React.FC = () => {
 
 
   const handleDeleteBarber = async (barber: Barber) => {
-    const ok = window.confirm(`Do you really want to delete the barber? "${barber.name}"? This action cannot be undone.`);
+    const ok = window.confirm(`Deseja realmente excluir o barbeiro "${barber.name}"? Esta acao nao pode ser desfeita.`);
     if (!ok) return;
     setActionLoading(true);
     try {
       await api.delete(`/admin/barbers/${barber.id}`);
       await fetchAdminDashboard();
-      showMessage('Barber successfully deleted!', 'success');
+      showMessage('Barbeiro excluido com sucesso!', 'success');
     } catch (error: any) {
       console.error('Erro ao excluir barbeiro:', error);
-      showMessage(error?.response?.data?.message || error.message || 'Error deleting barber', 'error');
+      showMessage(error?.response?.data?.message || error.message || 'Erro ao excluir barbeiro', 'error');
     } finally {
       setActionLoading(false);
     }
@@ -218,7 +218,7 @@ const AdminDashboard: React.FC = () => {
   if (currentUser.role !== 'ADMIN') {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-8">
-        <div className="text-red-500 font-semibold mb-4">You are not authorized to access this panel.</div>
+        <div className="text-red-500 font-semibold mb-4">Voce nao tem permissao para acessar este painel.</div>
       </div>
     );
   }
@@ -231,7 +231,7 @@ const AdminDashboard: React.FC = () => {
           onClick={() => fetchAdminDashboard()}
           className="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition"
         >
-          Try again
+          Tentar novamente
         </button>
       </div>
     );
@@ -259,7 +259,7 @@ const AdminDashboard: React.FC = () => {
       )}
 
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">Administrator Dashboard</h2>
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">Dashboard Administrativo</h2>
 
         {/* Notificação em Massa */}
         <div className="mb-8">
@@ -268,16 +268,16 @@ const AdminDashboard: React.FC = () => {
 
         <div className="bg-white rounded-lg shadow-lg p-6 mb-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
-            <h3 className="text-xl font-bold mb-4 text-gray-800">Create New Barber</h3>
+            <h3 className="text-xl font-bold mb-4 text-gray-800">Criar Novo Barbeiro</h3>
             <form onSubmit={handleCreateBarber} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Nome</label>
                 <input
                   type="text"
                   value={newBarberName}
                   onChange={(e) => setNewBarberName(e.target.value)}
                   className="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="Barber's Name"
+                  placeholder="Nome do barbeiro"
                   required
                 />
               </div>
@@ -297,25 +297,25 @@ const AdminDashboard: React.FC = () => {
                 disabled={actionLoading}
                 className="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-60"
               >
-                {actionLoading ? 'Saving...' : 'Create Barber'}
+                {actionLoading ? 'Salvando...' : 'Criar Barbeiro'}
               </button>
             </form>
 
             {newBarberCredentials && (
               <div className="mt-6 p-4 bg-green-100 text-green-700 rounded-lg border border-green-200">
-                <h4 className="font-semibold mb-2">Barber created successfully!</h4>
+                <h4 className="font-semibold mb-2">Barbeiro criado com sucesso!</h4>
                 <p>
                   ID: <strong>{newBarberCredentials.id}</strong>
                 </p>
                 <p>
-                  Temporary Password: <strong>{newBarberCredentials.tempPassword}</strong>
+                  Senha temporaria: <strong>{newBarberCredentials.tempPassword}</strong>
                 </p>
               </div>
             )}
           </div>
 
           <div>
-            <h3 className="text-xl font-bold mb-4 text-gray-800">My Barbers</h3>
+            <h3 className="text-xl font-bold mb-4 text-gray-800">Meus Barbeiros</h3>
             <ul className="space-y-3">
               {data.barbers.map((barber) => (
                 <li
@@ -331,13 +331,13 @@ const AdminDashboard: React.FC = () => {
                       onClick={() => handleEditBarber(barber)}
                       className="text-sm bg-gray-200 text-gray-700 px-3 py-1 rounded-full hover:bg-gray-300"
                     >
-                      Edit
+                      Editar
                     </button>
                     <button
                       onClick={() => handleDeleteBarber(barber)}
                       className="text-sm bg-red-500 text-white px-3 py-1 rounded-full hover:bg-red-600"
                     >
-                      Delete
+                      Excluir
                     </button>
                   </div>
                 </li>
@@ -354,7 +354,7 @@ const AdminDashboard: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div className="flex flex-col">
               <label htmlFor="startDate" className="text-sm font-medium text-gray-600 mb-1">
-                Start date
+                Data inicial
               </label>
               <input
                 id="startDate"
@@ -366,7 +366,7 @@ const AdminDashboard: React.FC = () => {
             </div>
             <div className="flex flex-col">
               <label htmlFor="endDate" className="text-sm font-medium text-gray-600 mb-1">
-                End date
+                Data final
               </label>
               <input
                 id="endDate"
@@ -386,7 +386,7 @@ const AdminDashboard: React.FC = () => {
                 onChange={(e) => setFilters((f) => ({ ...f, barberId: e.target.value }))}
                 className="border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500"
               >
-                <option value="">All</option>
+                <option value="">Todos</option>
                 {data.barbers.map((barber) => (
                   <option key={barber.id} value={barber.id}>
                     {barber.name}
@@ -400,7 +400,7 @@ const AdminDashboard: React.FC = () => {
               className="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-300 transition flex items-center justify-center gap-2"
             >
               <RefreshCcw className="w-5 h-5" />
-              Clear Filters
+              Limpar filtros
             </button>
           </div>
         </div>
@@ -430,22 +430,22 @@ const AdminDashboard: React.FC = () => {
           <div className="bg-purple-600 text-white rounded-lg p-6 shadow-xl flex items-center gap-4">
             <DollarSign className="w-10 h-10" />
             <div>
-              <div className="text-sm font-semibold opacity-80">Total Revenue</div>
-              <div className="text-4xl font-bold">{formatCurrency(data.totalRevenue)}</div>
+              <div className="text-sm font-semibold opacity-80">Total Receita</div>
+              <div className="text-4xl font-bold">{formatCurrency(data.totalReceita)}</div>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-white p-6 rounded-lg shadow-lg h-96">
-            <h3 className="text-xl font-bold mb-4 text-gray-800">Appointments by Day</h3>
+            <h3 className="text-xl font-bold mb-4 text-gray-800">Agendamentos por Dia</h3>
             <Line
               options={{
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
                   legend: { position: 'top' as const },
-                  title: { display: true, text: 'Daily Appointments' },
+                  title: { display: true, text: 'Agendamentos diarios' },
                 },
               }}
               data={{
@@ -465,14 +465,14 @@ const AdminDashboard: React.FC = () => {
           </div>
 
           <div className="bg-white p-6 rounded-lg shadow-lg h-96">
-            <h3 className="text-xl font-bold mb-4 text-gray-800">Sales per Day</h3>
+            <h3 className="text-xl font-bold mb-4 text-gray-800">Vendas por Dia</h3>
             <Bar
               options={{
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
                   legend: { position: 'top' as const },
-                  title: { display: true, text: 'Daily Sales' },
+                  title: { display: true, text: 'Vendas diarias' },
                 },
               }}
               data={{
@@ -483,7 +483,7 @@ const AdminDashboard: React.FC = () => {
           </div>
 
           <div className="bg-white p-6 rounded-lg shadow-lg h-96 flex flex-col items-center">
-            <h3 className="text-xl font-bold mb-4 text-gray-800">Top Services</h3>
+            <h3 className="text-xl font-bold mb-4 text-gray-800">Serviços Mais Procurados</h3>
             <div className="w-full flex-grow">
               <Pie
                 options={{
@@ -491,7 +491,7 @@ const AdminDashboard: React.FC = () => {
                   maintainAspectRatio: false,
                   plugins: {
                     legend: { position: 'right' as const },
-                    title: { display: true, text: 'Most Popular Services' },
+                    title: { display: true, text: 'Servicos mais populares' },
                   },
                 }}
                 data={{
@@ -509,7 +509,7 @@ const AdminDashboard: React.FC = () => {
           </div>
 
           <div className="bg-white p-6 rounded-lg shadow-lg h-96 flex flex-col items-center">
-            <h3 className="text-xl font-bold mb-4 text-gray-800">Top Barbers</h3>
+            <h3 className="text-xl font-bold mb-4 text-gray-800">Barbeiros em destaque</h3>
             <div className="w-full flex-grow">
               <Pie
                 options={{

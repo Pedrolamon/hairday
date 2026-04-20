@@ -167,7 +167,7 @@ export default function Dashboard () {
       )}
 
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">Analysis Dashboard</h2>
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">Painel de Análises</h2>
 
 
         <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
@@ -177,7 +177,7 @@ export default function Dashboard () {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div className="flex flex-col">
-              <label htmlFor="startDate" className="text-sm font-medium text-gray-600 mb-1">Start date</label>
+              <label htmlFor="startDate" className="text-sm font-medium text-gray-600 mb-1">Data inicial</label>
               <input
                 id="startDate"
                 type="date"
@@ -187,7 +187,7 @@ export default function Dashboard () {
               />
             </div>
             <div className="flex flex-col">
-              <label htmlFor="endDate" className="text-sm font-medium text-gray-600 mb-1">End date</label>
+              <label htmlFor="endDate" className="text-sm font-medium text-gray-600 mb-1">Data final</label>
               <input
                 id="endDate"
                 type="date"
@@ -197,19 +197,19 @@ export default function Dashboard () {
               />
             </div>
             <div className="flex flex-col">
-              <label htmlFor="clientPeriod" className="text-sm font-medium text-gray-600 mb-1">Customer Period</label>
+              <label htmlFor="clientPeriod" className="text-sm font-medium text-gray-600 mb-1">Período de Clientes</label>
               <select
                 id="clientPeriod"
                 value={filters.clientPeriod}
                 onChange={e => setFilters(f => ({ ...f, clientPeriod: e.target.value }))}
                 className="border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500"
               >
-                <option value="current_month">Current Month</option>
+                <option value="current_month">Mês atual</option>
                 <option value="last_month">Previous Month</option>
-                <option value="last_3_months">Last 3 Months</option>
-                <option value="last_6_months">Last 6 Months</option>
-                <option value="last_year">Last Year</option>
-                <option value="all_time">The entire period</option>
+                <option value="last_3_months">Últimos 3 meses</option>
+                <option value="last_6_months">Últimos 6 meses</option>
+                <option value="last_year">Último ano</option>
+                <option value="all_time">Período completo</option>
               </select>
             </div>
             <button
@@ -218,7 +218,7 @@ export default function Dashboard () {
               onClick={() => setFilters({ start: '', end: '', barberId: '', clientPeriod: 'current_month' })}
             >
               <RefreshCcw className="w-5 h-5" />
-              Clear Filters
+              Limpar filtros
             </button>
           
           <a 
@@ -277,8 +277,8 @@ export default function Dashboard () {
           <div className="bg-purple-600 text-white rounded-lg p-6 shadow-xl flex items-center gap-4">
             <DollarSign className="w-10 h-10" />
             <div>
-              <div className="text-sm font-semibold opacity-80">Total Revenue</div>
-              <div className="text-4xl font-bold">R$ {Number(data.totalRevenue).toFixed(2)}</div>
+              <div className="text-sm font-semibold opacity-80">Total Receita</div>
+              <div className="text-4xl font-bold">R$ {Number(data.totalReceita).toFixed(2)}</div>
             </div>
           </div>
         </div>
@@ -286,7 +286,7 @@ export default function Dashboard () {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-white p-6 rounded-lg shadow-lg">
-            <h3 className="text-xl font-bold mb-4 text-gray-800">Appointments by Day</h3>
+            <h3 className="text-xl font-bold mb-4 text-gray-800">Agendamentos por Dia</h3>
             <Line
               options={{
                 ...chartOptions,
@@ -311,7 +311,7 @@ export default function Dashboard () {
             />
           </div>
           <div className="bg-white p-6 rounded-lg shadow-lg">
-            <h3 className="text-xl font-bold mb-4 text-gray-800">Sales per Day</h3>
+            <h3 className="text-xl font-bold mb-4 text-gray-800">Vendas por Dia</h3>
             <Bar
               options={{
                 ...chartOptions,
@@ -327,7 +327,7 @@ export default function Dashboard () {
             />
           </div>
           <div className="bg-white p-6 rounded-lg shadow-lg flex flex-col items-center">
-            <h3 className="text-xl font-bold mb-4 text-gray-800">Top Services</h3>
+            <h3 className="text-xl font-bold mb-4 text-gray-800">Serviços Mais Procurados</h3>
             <div className="w-full h-80">
               <Pie
                 options={{

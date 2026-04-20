@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../lib/api';
-import { getPersonalInformation, getBusinessName, getAvailableDates } from '../api/personalInformation';
+import { getPersonalInformation, getBusinessNome, getAvailableDates } from '../api/personalInformation';
 import type { AvailableDate } from '../api/personalInformation';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc'; 
@@ -35,8 +35,8 @@ interface Barber {
 
 export default function Chatbot () {
   const [step, setStep] = useState<'greeting' | 'reminder' | 'service' | 'barber' | 'date' | 'time' | 'confirm' | 'success'>('greeting');
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('')
+  const [name, setNome] = useState('');
+  const [phone, setTelefone] = useState('')
   const [services, setServices] = useState<Service[]>([]);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [barbers, setBarbers] = useState<Barber[]>([]);
@@ -50,7 +50,7 @@ export default function Chatbot () {
   const [availableTimes, setAvailableTimes] = useState<string[]>([]);
   const [cancelMsg, setCancelMsg] = useState('');
   const [reminderChannel, setReminderChannel] = useState<'email' | 'whatsapp' | 'both' | 'none'>('email');
-  const [businessName, setBusinessName] = useState<string>('Aparato');
+  const [businessNome, setBusinessNome] = useState<string>('Aparato');
   const [availableDates, setAvailableDates] = useState<AvailableDate[]>([]);
   
 
@@ -61,7 +61,7 @@ export default function Chatbot () {
       setServices(apiServices)
     } catch (error) {
       console.log(error)
-      setError('Error searching for services.');
+      setError('Erro ao buscar servicos.');
     } finally {
       setLoading(false)
     }
@@ -78,7 +78,7 @@ export default function Chatbot () {
     setBarbers(normalizedBarbers);
     } catch (error) {
       console.log(error)
-      setError('Error searching for barbers.')
+      setError('Erro ao buscar barbeiros.')
     } finally {
       setLoading(false)
     }
@@ -107,7 +107,7 @@ export default function Chatbot () {
       console.log('API data received (times):', apiTimes);
       setAvailableTimes(apiTimes);
     } catch (error) {
-      setError('Error searching for available times.');
+      setError('Erro ao buscar horarios disponiveis.');
     } finally {
       setLoading(false);
     }
@@ -126,22 +126,22 @@ export default function Chatbot () {
       setAvailableDates(dates);
     } catch (error) {
       console.error('Erro ao buscar datas disponíveis:', error);
-      setError('Error searching for available dates.');
+      setError('Erro ao buscar datas disponiveis.');
     } finally {
       setLoading(false);
     }
   }
 
   useEffect(() => {
-    const fetchBusinessName = async () => {
+    const fetchBusinessNome = async () => {
       try {
-        const name = await getBusinessName();
-        setBusinessName(name);
+        const name = await getBusinessNome();
+        setBusinessNome(name);
       } catch (error) {
         console.error('Erro ao buscar nome da empresa:', error);
       }
     };
-    fetchBusinessName();
+    fetchBusinessNome();
   }, []);
 
   useEffect(() => {
@@ -161,7 +161,7 @@ export default function Chatbot () {
 
   
 
-  const handleNameSubmit = (e: React.FormEvent) => {
+  const handleNomeSubmit = (e: React.FormEvent) => {
   e.preventDefault();
   if (name.trim() && phone.trim()) {
     setStep("service");
@@ -211,15 +211,15 @@ export default function Chatbot () {
       const data = res.data;
       setAppointmentDetails(data);
       setServiceToken(data.serviceToken); 
-      setSuccessMsg('Scheduling completed successfully!');
+      setSuccessMsg('Agendamento concluido com sucesso!');
       setStep('success')
       const detailsRes = await api.get(`/chatbot/${data.id}`);
       const details = await detailsRes.data
       setAppointmentDetails(Array.isArray(details) ? null : details);
-      setSuccessMsg('Scheduling completed successfully!');
+      setSuccessMsg('Agendamento concluido com sucesso!');
       setStep('success');
     } catch (err) {
-      setError('Error confirming appointmen.');
+      setError('Erro ao confirmar agendamento.');
     } finally {
       setLoading(false);
     }
@@ -228,38 +228,38 @@ export default function Chatbot () {
 
   return (
 <div className="h-screen w-screen flex items-center justify-center bg-[#36454F] relative flex-col">
-   <a href={`/clientAppointments?phone=${phone}`} className='p-2 bg-[#B87333] text-white rounded-lg absolute top-4 right-4 hover:bg-[#d88f4c]'>My appointments</a>
+  <a href={`/clientAppointments?phone=${phone}`} className='p-2 bg-[#B87333] text-white rounded-lg absolute top-4 right-4 hover:bg-[#d88f4c]'>Meus agendamentos</a>
     <div className=" w-full max-w-[180vh] "> 
-      <h2 className="text-3xl font-bold mb-6 text-[#B87333]">Virtual Assistant</h2>
+      <h2 className="text-3xl font-bold mb-6 text-[#B87333]">Assistente Virtual</h2>
     
       {step === 'greeting' && (
         <div className="space-y-4">
-          <div className="bg-[#4a5568] text-gray-200 text-lg rounded-lg p-5 min-w-50">{getGreeting()}! I'm the virtual assistant for <span className="font-semibold">{businessName}</span>. What is your name, please?</div>
-          <form onSubmit={handleNameSubmit} className="flex gap-2 mt-4">
+          <div className="bg-[#4a5568] text-gray-200 text-lg rounded-lg p-5 min-w-50">{getGreeting()}! Sou o assistente virtual da <span className="font-semibold">{businessNome}</span>. Qual e o seu nome?</div>
+          <form onSubmit={handleNomeSubmit} className="flex gap-2 mt-4">
             <input
               className="border border-[#B87333] bg-gray-700 text-white rounded-full px-5 py-3 flex-1 focus:outline-none focus:ring-2 focus:ring-[#B87333] transition-all duration-200"
-              placeholder="Enter your name..."
+              placeholder="Digite seu nome..."
               value={name}
-              onChange={e => setName(e.target.value)}
+              onChange={e => setNome(e.target.value)}
               autoFocus
               required
             />
               <input
               className="border border-[#B87333] bg-gray-700 text-white rounded-full px-4 py-2 flex-1 focus:outline-none focus:ring-2 focus:ring-[#B87333] transition-all duration-200"
-              placeholder="Enter your Number..."
+              placeholder="Digite seu numero..."
               value={phone}
-              onChange={e => setPhone(e.target.value)}
+              onChange={e => setTelefone(e.target.value)}
               autoFocus
               required
             />
-            <button type="submit" className="bg-[#B87333] text-gray-800 px-6 py-2 rounded-full font-bold shadow-md hover:bg-[#a66a30] transition-colors duration-200">Send</button>
+            <button type="submit" className="bg-[#B87333] text-gray-800 px-6 py-2 rounded-full font-bold shadow-md hover:bg-[#a66a30] transition-colors duration-200">Enviar</button>
           </form>
         </div>
       )}
 
       {step === 'reminder' && (
         <div className="space-y-4">
-          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3 max-w-xs">Do you want to receive a reminder of your appointment?</div>
+          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3 max-w-xs">Deseja receber um lembrete do seu agendamento?</div>
           <div className="flex flex-col gap-2 mt-4">
             <label className="text-gray-200 flex items-center gap-2 cursor-pointer">
               <input type="radio" name="reminder" checked={reminderChannel === 'email'} onChange={() => setReminderChannel('email')} className="accent-[#B87333]" /> E-mail
@@ -268,20 +268,20 @@ export default function Chatbot () {
               <input type="radio" name="reminder" checked={reminderChannel === 'whatsapp'} onChange={() => setReminderChannel('whatsapp')} className="accent-[#B87333]" /> WhatsApp
             </label>
             <label className="text-gray-200 flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="reminder" checked={reminderChannel === 'both'} onChange={() => setReminderChannel('both')} className="accent-[#B87333]" /> Both
+              <input type="radio" name="reminder" checked={reminderChannel === 'both'} onChange={() => setReminderChannel('both')} className="accent-[#B87333]" /> Ambos
             </label>
             <label className="text-gray-200 flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="reminder" checked={reminderChannel === 'none'} onChange={() => setReminderChannel('none')} className="accent-[#B87333]" /> I don't want a reminder
+              <input type="radio" name="reminder" checked={reminderChannel === 'none'} onChange={() => setReminderChannel('none')} className="accent-[#B87333]" /> Nao quero lembrete
             </label>
           </div>
-          <button className="bg-[#B87333] text-gray-800 px-6 py-2 rounded-full font-bold shadow-md hover:bg-[#a66a30] transition-colors duration-200" onClick={() => setStep('service')}>Continue</button>
+          <button className="bg-[#B87333] text-gray-800 px-6 py-2 rounded-full font-bold shadow-md hover:bg-[#a66a30] transition-colors duration-200" onClick={() => setStep('service')}>Continuar</button>
         </div>
       )}
 
       {step === 'service' && (
         <div className="space-y-4">
-          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Excellent, <span className="font-semibold text-white">{name}</span>!Now, choose the desired service :</div>
-          {loading && <div className="text-gray-400 mt-2">Loading services...</div>}
+          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Perfeito, <span className="font-semibold text-white">{name}</span>! Agora escolha o servico desejado:</div>
+          {loading && <div className="text-gray-400 mt-2">Carregando serviços...</div>}
           {error && <div className="text-red-400 mt-2">{error}</div>}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4">
             {services.map(service => (
@@ -303,8 +303,8 @@ export default function Chatbot () {
 
       {step === 'barber' && selectedService && (
         <div className="space-y-4">
-          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Choose a barber</div>
-          {loading && <div className="text-gray-400 mt-2">Loading barbers...</div>}
+          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Escolha um barbeiro</div>
+          {loading && <div className="text-gray-400 mt-2">Carregando barbeiros...</div>}
           {error && <div className="text-red-400 mt-2">{error}</div>}
           <div className="flex flex-wrap gap-2 mt-4">
             {barbers.map(barber => (
@@ -323,11 +323,11 @@ export default function Chatbot () {
       {step === 'date' && (
         <div className="space-y-4">
           <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">
-            <p>Selected barber: <span className="font-semibold">{selectedBarber ? (selectedBarber.name || selectedBarber.user?.name) : 'No preference'}</span></p>
-            <p>Service: <span className="font-semibold">{selectedService?.name}</span></p>
+            <p>Barbeiro selecionado: <span className="font-semibold">{selectedBarber ? (selectedBarber.name || selectedBarber.user?.name) : 'Sem preferência'}</span></p>
+            <p>Servico: <span className="font-semibold">{selectedService?.name}</span></p>
           </div>
-          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Choose an available date:</div>
-          {loading && <div className="text-gray-400 mt-2">Loading available dates...</div>}
+          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Escolha uma data disponivel:</div>
+          {loading && <div className="text-gray-400 mt-2">Carregando datas disponíveis...</div>}
           {error && <div className="text-red-400 mt-2">{error}</div>}
           {availableDates.length > 0 ? (
             <div className="date-carousel">
@@ -347,14 +347,14 @@ export default function Chatbot () {
                 </button>
               ))}
             </div>
-          ) : !loading && <div className="text-gray-400 mt-2">No dates available.</div>}
+          ) : !loading && <div className="text-gray-400 mt-2">Sem datas disponiveis.</div>}
         </div>
       )}
 
       {step === 'time' && (
         <div className="space-y-4 w-full">
-          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Available times for {selectedDate && selectedDate.split('-').reverse().join('/')}:</div>
-          {loading && <div className="text-gray-400 mt-2">Loading schedules...</div>}
+          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Horarios disponiveis para {selectedDate && selectedDate.split('-').reverse().join('/')}:</div>
+          {loading && <div className="text-gray-400 mt-2">Carregando horários...</div>}
           {error && <div className="text-red-400 mt-2">{error}</div>}
           {availableTimes.length > 0 ? (
             <div className="flex flex-wrap gap-2 mt-4">
@@ -368,19 +368,19 @@ export default function Chatbot () {
                 </button>
               ))}
             </div>
-          ) : !loading && <div className="text-gray-400 mt-2">No times available.</div>}
+          ) : !loading && <div className="text-gray-400 mt-2">Sem horarios disponiveis.</div>}
         </div>
       )}
 
       {step === 'confirm' && (
         <div className="space-y-4">
-          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Scheduling Summary:</div>
+          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Resumo do Agendamento:</div>
           <ul className="mb-4 space-y-1 text-gray-200">
             <li><b>Nome:</b> {name}</li>
-            <li><b>Service:</b> {selectedService?.name}</li>
-            <li><b>Barber:</b> {selectedBarber ? (selectedBarber.name || selectedBarber.user?.name) : 'No preference'}</li>
+            <li><b>Servico:</b> {selectedService?.name}</li>
+            <li><b>Barbeiro:</b> {selectedBarber ? (selectedBarber.name || selectedBarber.user?.name) : 'Sem preferência'}</li>
             <li><b>Data:</b> {selectedDate && selectedDate.split('-').reverse().join('/')}</li>
-            <li><b>Time:</b> {selectedTime}</li>
+            <li><b>Horario:</b> {selectedTime}</li>
           </ul>
           <button
             className="bg-[#B87333] text-gray-800 px-6 py-2 rounded-full font-bold shadow-md hover:bg-[#a66a30] transition-colors duration-200"
@@ -396,11 +396,11 @@ export default function Chatbot () {
       {step === 'success' && appointmentDetails && (
         <div className="space-y-4">
           {successMsg && <div className="mb-4 text-green-400 font-bold">{successMsg}</div>}
-          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Scheduling details:</div>
+          <div className="bg-[#4a5568] text-gray-200 rounded-lg p-3">Detalhes do agendamento:</div>
           <ul className="mb-4 space-y-1 text-gray-200">
-            <li><b>Name:</b> {appointmentDetails.user?.name || name}</li>
-            <li><b>Service:</b> {appointmentDetails.services?.[0]?.name || selectedService?.name || 'No preference'}</li>
-            <li><b>Barber:</b> {appointmentDetails.barber?.name || selectedBarber?.name || 'No preference'}</li>
+            <li><b>Nome:</b> {appointmentDetails.user?.name || name}</li>
+            <li><b>Servico:</b> {appointmentDetails.services?.[0]?.name || selectedService?.name || 'Sem preferência'}</li>
+            <li><b>Barbeiro:</b> {appointmentDetails.barber?.name || selectedBarber?.name || 'Sem preferência'}</li>
             <li>
               <b>Data:</b>
               {
@@ -413,9 +413,9 @@ export default function Chatbot () {
                 })()
               }
             </li>
-            <li><b>Time:</b> {appointmentDetails.startTime} - {appointmentDetails.endTime}</li>
+            <li><b>Horario:</b> {appointmentDetails.startTime} - {appointmentDetails.endTime}</li>
           </ul>
-          <div className="text-gray-400 mb-4 text-sm">You will receive a reminder closer to your appointment time..</div>
+          <div className="text-gray-400 mb-4 text-sm">Voce recebera um lembrete proximo do horario do agendamento.</div>
           {cancelMsg && <div className="text-red-400 font-bold mt-2">{cancelMsg}</div>}
 </div>
 )}

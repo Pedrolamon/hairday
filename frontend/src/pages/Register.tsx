@@ -18,7 +18,7 @@ import { cn } from "../lib/utils";
 
 import { Authregister } from '../api/auth/auth-register';
 
-interface RegisterFormData {
+interface CadastrarFormData {
   name: string;
   email: string;
   password: string;
@@ -27,9 +27,9 @@ interface RegisterFormData {
   referralCode?: string
 }
 
-export default function Register() 
+export default function Cadastrar() 
  {
-  const [formData, setFormData] = useState<RegisterFormData>({
+  const [formData, setFormData] = useState<CadastrarFormData>({
     name: '',
     email: '',
     password: '',
@@ -59,7 +59,7 @@ export default function Register()
 
     try {
      const response = await Authregister(formData)
-        setMessage({ type: 'success', text: response.message || 'Registration completed successfully!' });
+        setMessage({ type: 'success', text: response.message || 'Cadastro realizado com sucesso!' });
         setFormData({
           name: '',
           email: '',
@@ -73,7 +73,7 @@ export default function Register()
       }, 1500);
     } catch (error) {
       console.error('Erro durante o cadastro:', error);
-      setMessage({ type: 'error', text: 'Network error or server unavailable. Please try again later..' });
+      setMessage({ type: 'error', text: 'Erro de rede ou servidor indisponível. Tente novamente mais tarde.' });
     } finally {
       setLoading(false);
     }
@@ -89,9 +89,9 @@ export default function Register()
             <div className="p-6 md:p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="flex flex-col items-center text-center">
-                  <h1 className="text-2xl font-bold">Create your account</h1>
+                  <h1 className="text-2xl font-bold">Crie sua conta</h1>
                   <p className="text-muted-foreground text-balance">
-                    Sign up for full access
+                    Cadastre-se para acesso completo
                   </p>
                 </div>
                 
@@ -107,7 +107,7 @@ export default function Register()
                 )}
                 
                 <div className="grid gap-3">
-                  <Label htmlFor="name">Name</Label>
+                  <Label htmlFor="name">Nome</Label>
                   <Input
                     id="name"
                     name="name"
@@ -131,7 +131,7 @@ export default function Register()
                 </div>
 
                 <div className="grid gap-3">
-                  <Label htmlFor="password">Password</Label>
+                  <Label htmlFor="password">Senha</Label>
                   <Input
                     id="password"
                     type="password"
@@ -143,7 +143,7 @@ export default function Register()
                 </div>
 
                 <div className="grid gap-3">
-                  <Label htmlFor="role">Role</Label>
+                  <Label htmlFor="role">Perfil</Label>
                   <select
                     id="role"
                     name="role"
@@ -158,7 +158,7 @@ export default function Register()
                 </div>
 
                 <div className="grid gap-3">
-                  <Label htmlFor="phone">Phone</Label>
+                  <Label htmlFor="phone">Telefone</Label>
                   <Input
                     id="phone"
                     type="tel"
@@ -169,7 +169,7 @@ export default function Register()
                 </div>
                  
                 <div className="grid gap-3">
-                <Label htmlFor="referralCode">Referral Code (optional)</Label>
+                <Label htmlFor="referralCode">Código de indicação (opcional)</Label>
                 <Input
                   id="referralCode"
                   name="referralCode"
@@ -184,14 +184,14 @@ export default function Register()
                   className="w-full"
                   disabled={loading}
                 >
-                  {loading ? 'Registering...' : 'Register'}
+                  {loading ? 'Cadastraring...' : 'Cadastrar'}
                 </Button>
                 
                 <div className="text-center text-sm">
-                  Already have an account?
+                  Já tem uma conta?
                   {" "}
                   <a href="/login" className="underline underline-offset-4">
-                    Enter
+                    Entrar
                   </a>
                 </div>
               </form>

@@ -54,7 +54,7 @@ export default function Services ()  {
       setServices(data);
     } catch (error: any) {
        console.error('Erro na requisição:', error.response?.status, error.message);
-      showMessage(error.message || 'Error searching for services', 'error');
+      showMessage(error.message || 'Erro ao buscar servicos', 'error');
     } finally {
       setLoading(false);
     }
@@ -70,12 +70,12 @@ export default function Services ()  {
     
     // Validações
     if (Number(form.duration) <= 0) {
-      showMessage('Duration must be greater than zero.', 'error');
+      showMessage('A duracao deve ser maior que zero.', 'error');
       setFormLoading(false);
       return;
     }
     if (Number(form.price) < 0) {
-      showMessage('Price cannot be negative.', 'error');
+      showMessage('O preco nao pode ser negativo.', 'error');
       setFormLoading(false);
       return;
     }
@@ -86,22 +86,22 @@ export default function Services ()  {
           duration: Number(form.duration),
           price: Number(form.price),
         });
-        showMessage("Service updated successfully!", "success");
+        showMessage("Servico atualizado com sucesso!", "success");
       } else {
         await api.post("/services", {
           name: form.name,
           duration: Number(form.duration),
           price: Number(form.price),
         });
-        showMessage("Service added successfully!", "success");
+        showMessage("Servico adicionado com sucesso!", "success");
       }
 
       setForm({ id: '', name: '', duration: '', price: '' });
       setEditing(false);
-      showMessage(editing ? 'Service updated successfully!' : 'Service added successfully!', 'success');
+      showMessage(editing ? 'Servico atualizado com sucesso!' : 'Servico adicionado com sucesso!', 'success');
       fetchServices();
     } catch (err: any) {
-      showMessage(err.message || 'Error saving service.', 'error');
+      showMessage(err.message || 'Erro ao salvar servico.', 'error');
     } finally {
       setFormLoading(false);
     }
@@ -124,10 +124,10 @@ export default function Services ()  {
 
     try {
       await api.delete(`/services/${serviceToDelete.id}`,);
-      showMessage('Service removed successfully!', 'success');
+      showMessage('Servico removido com sucesso!', 'success');
       fetchServices();
     } catch (err: any) {
-      showMessage(err.message || 'Error removing service.', 'error');
+      showMessage(err.message || 'Erro ao remover servico.', 'error');
     } finally {
       setFormLoading(false);
       setServiceToDelete(null);
@@ -155,22 +155,22 @@ export default function Services ()  {
       {isDeleteModalOpen && serviceToDelete && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg p-6 shadow-xl w-full max-w-md">
-            <h4 className="text-xl font-bold mb-4">Confirm Deletion</h4>
-            <p className="mb-6"> Are you sure you want to remove the service?**{serviceToDelete.name}**?</p>
+            <h4 className="text-xl font-bold mb-4">Confirmar Exclusão</h4>
+            <p className="mb-6">Tem certeza que deseja remover o servico <strong>{serviceToDelete.name}</strong>?</p>
             <div className="flex justify-end gap-4">
               <button
                 type="button"
                 className="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-400 transition"
                 onClick={cancelDelete}
               >
-                Cancel
+                Cancelar
               </button>
               <button
                 type="button"
                 className="bg-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-700 transition flex items-center gap-2"
                 onClick={confirmDelete}
               >
-                Yes, remove
+                Sim, remover
               </button>
             </div>
           </div>
@@ -178,29 +178,29 @@ export default function Services ()  {
       )}
 
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">Manage Services</h2>
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">Gerenciar Serviços</h2>
 
         <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
           <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-gray-800">
             {editing ? <Pencil className="w-6 h-6 text-yellow-500" /> : <PlusCircle className="w-6 h-6 text-blue-500" />}
-            {editing ? 'Edit Service' : 'New Service'}
+            {editing ? 'Editar Servico' : 'Novo Servico'}
           </h3>
           <form onSubmit={handleFormSubmit} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             <div className="flex flex-col col-span-1 md:col-span-1">
-              <label htmlFor="serviceName" className="text-sm font-medium text-gray-600 mb-1">Name</label>
+              <label htmlFor="serviceNome" className="text-sm font-medium text-gray-600 mb-1">Nome</label>
               <input
                 ref={nameInputRef}
-                id="serviceName"
+                id="serviceNome"
                 name="name"
                 className="border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Ex: Haircut"
+                placeholder="Ex: Corte"
                 value={form.name}
                 onChange={handleFormChange}
                 required
               />
             </div>
             <div className="flex flex-col col-span-1">
-              <label htmlFor="serviceDuration" className="text-sm font-medium text-gray-600 mb-1">Duration (min)</label>
+              <label htmlFor="serviceDuration" className="text-sm font-medium text-gray-600 mb-1">Duracao (min)</label>
               <input
                 id="serviceDuration"
                 name="duration"
@@ -214,7 +214,7 @@ export default function Services ()  {
               />
             </div>
             <div className="flex flex-col col-span-1">
-              <label htmlFor="servicePrice" className="text-sm font-medium text-gray-600 mb-1">Price ($)</label>
+              <label htmlFor="servicePrice" className="text-sm font-medium text-gray-600 mb-1">Preco (R$)</label>
               <input
                 id="servicePrice"
                 name="price"
@@ -234,7 +234,7 @@ export default function Services ()  {
                 className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-semibold transition ${editing ? 'bg-yellow-500 hover:bg-yellow-600' : 'bg-blue-600 hover:bg-blue-700'} text-white`}
                 disabled={formLoading}
               >
-                {formLoading ? <ButtonSpinner /> : (editing ? <><Pencil className="w-5 h-5" /> To update</> : <><PlusCircle className="w-5 h-5" /> To add</>)}
+                {formLoading ? <ButtonSpinner /> : (editing ? <><Pencil className="w-5 h-5" /> Atualizar</> : <><PlusCircle className="w-5 h-5" /> Adicionar</>)}
               </button>
               {editing && (
                 <button
@@ -250,11 +250,11 @@ export default function Services ()  {
         </div>
 
         <div className="bg-white rounded-lg shadow-lg p-6">
-          <h3 className="text-xl font-bold mb-4 text-gray-800">Registered Services</h3>
-          {loading && <div className="text-center text-gray-500 py-8">Loading services...</div>}
+          <h3 className="text-xl font-bold mb-4 text-gray-800">Servicos Cadastrados</h3>
+          {loading && <div className="text-center text-gray-500 py-8">Carregando serviços...</div>}
           {!loading && services.length === 0 && (
             <div className="text-center text-gray-500 py-8">
-              No services registered. Start adding a new service above.
+              Nenhum servico cadastrado. Comece adicionando um novo servico acima.
             </div>
           )}
           <div className="grid grid-cols-1 gap-4">
@@ -262,7 +262,7 @@ export default function Services ()  {
               <div key={service.id} className="border border-gray-200 p-4 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between transition hover:shadow-md">
                 <div className="mb-2 md:mb-0">
                   <div className="text-lg font-semibold">{service.name}</div>
-                  <div className="text-sm text-gray-600">Duration: {service.duration} min</div>
+                  <div className="text-sm text-gray-600">Duracao: {service.duration} min</div>
                   <div className="text-md font-bold text-blue-600">$ {Number(service.price).toFixed(2)}</div>
                 </div>
                 <div className="flex gap-2">
@@ -272,7 +272,7 @@ export default function Services ()  {
                     disabled={formLoading}
                   >
                     <Pencil className="w-4 h-4" />
-                    Edit
+                    Editar
                   </button>
                   <button
                     className="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-1 hover:bg-red-700 transition"
@@ -280,7 +280,7 @@ export default function Services ()  {
                     disabled={formLoading}
                   >
                     <Trash className="w-4 h-4" />
-                    Remove
+                    Remover
                   </button>
                 </div>
               </div>

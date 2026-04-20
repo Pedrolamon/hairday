@@ -6,7 +6,7 @@ import type {
 } from "../types/personalInformation";
 
 // Buscar nome da empresa (público)
-export async function getBusinessName(): Promise<string> {
+export async function getBusinessNome(): Promise<string> {
   const { data } = await api.get<{ businessname: string }>("/personalInformation/business");
   return data.businessname;
 }
@@ -29,7 +29,7 @@ export async function updatePersonalInformation(
 }
 
 // Atualizar apenas o nome da barbearia
-export async function updateBusinessName(businessname: string): Promise<PersonalInformationResponse> {
+export async function updateBusinessNome(businessname: string): Promise<PersonalInformationResponse> {
   return updatePersonalInformation({ businessname });
 }
 

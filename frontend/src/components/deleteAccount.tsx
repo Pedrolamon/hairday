@@ -5,7 +5,7 @@ import { api } from "../lib/api";
 
 export default function DeleteAccount() {
   const [open, setOpen] = useState(false);
-  const [password, setPassword] = useState("");
+  const [password, setSenha] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
@@ -48,26 +48,26 @@ export default function DeleteAccount() {
         className="bg-red-600 text-white px-4 py-2 rounded"
         onClick={() => setOpen(true)}
       >
-        Delete my account
+        Excluir minha conta
       </button>
 
       {open && (
         <div className="fixed inset-0 flex items-center justify-center z-50">
           <div className="fixed inset-0 bg-black/30" onClick={() => setOpen(false)} />
           <div className="bg-white p-6 rounded shadow-lg w-96 z-50">
-            <h3 className="text-lg font-semibold mb-2">Confirmation</h3>
+            <h3 className="text-lg font-semibold mb-2">Confirmação</h3>
             <p className="mb-4 text-sm text-gray-600">
-              This action is IRREVERSIBLE. All your data, including files and profile information, will be PERMANENTLY DELETED.
+              Esta acao e irreversivel. Todos os seus dados, incluindo arquivos e informacoes de perfil, serao removidos permanentemente.
               <br />
               <br />
-              Enter your password to confirm.
+              Digite sua senha para confirmar.
             </p>
 
             <input
               type="password"
-              placeholder="Current password"
+              placeholder="Senha atual"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => setSenha(e.target.value)}
               className="w-full border px-3 py-2 rounded mb-3"
             />
 
@@ -76,17 +76,17 @@ export default function DeleteAccount() {
             <div className="flex justify-end gap-2">
               <button
                 className="px-3 py-2 rounded border"
-                onClick={() => { setOpen(false); setPassword(""); setError(null); }}
+                onClick={() => { setOpen(false); setSenha(""); setError(null); }}
                 disabled={loading}
               >
-                Cancel
+                Cancelar
               </button>
               <button
                 className="px-3 py-2 rounded bg-red-600 text-white"
                 onClick={handleDelete}
                 disabled={loading}
               >
-                {loading ? "Deleting..." : "Delete account"}
+                {loading ? "Excluindo..." : "Excluir conta"}
               </button>
             </div>
           </div>

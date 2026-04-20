@@ -1,4 +1,4 @@
-import dotenv from "dotenv";
+import "dotenv/config";
 import express, { Application } from "express";
 import cors from "cors";
 
@@ -21,8 +21,6 @@ import publicService from "./routes/publicService"
 import discount from "./routes/discount"
 import referralRoutes from "./routes/referral"
 
-
-dotenv.config();
 
 const app: Application = express();
 const PORT = process.env.PORT || 4000;

@@ -23,19 +23,19 @@ export function IndexHeader() {
             href="#recursos"
             className="text-[#36454F] hover:text-[#B87333] transition-colors"
           >
-            Resources
+            Recursos
           </a>
           <a
             href="#planos"
             className="text-[#36454F] hover:text-[#B87333] transition-colors"
           >
-            Prices
+            Precos
           </a>
           <a
             href="#sobre"
             className="text-[#36454F] hover:text-[#B87333] transition-colors"
           >
-            About us
+            Sobre nos
           </a>
           <a
             href="/chatbot"
@@ -49,13 +49,13 @@ export function IndexHeader() {
               href="/login"
               className="text-[#36454F] hover:text-[#B87333] font-medium"
             >
-              Login
+              Entrar
             </a>
             <a
               href="/register"
               className="bg-[#B87333] text-white py-2 px-4 rounded-md font-medium hover:bg-[#a66a30] shadow-md transition-transform transform hover:scale-105"
             >
-              Free Trial
+              Teste gratis
             </a>
           </div>
         </nav>
@@ -102,35 +102,35 @@ export function IndexHeader() {
               className="text-[#36454F] hover:text-[#B87333]"
               onClick={() => setMenuOpen(false)}
             >
-              Resources
+              Recursos
             </a>
             <a
               href="#planos"
               className="text-[#36454F] hover:text-[#B87333]"
               onClick={() => setMenuOpen(false)}
             >
-              Prices
+              Precos
             </a>
             <a
               href="#sobre"
               className="text-[#36454F] hover:text-[#B87333]"
               onClick={() => setMenuOpen(false)}
             >
-              About us
+              Sobre nos
             </a>
             <a
               href="/login"
               className="text-[#36454F] hover:text-[#B87333]"
               onClick={() => setMenuOpen(false)}
             >
-              Login
+              Entrar
             </a>
             <a
               href="/register"
               className="bg-[#B87333] text-white py-2 px-4 rounded-md font-medium hover:bg-[#a66a30] shadow-md"
               onClick={() => setMenuOpen(false)}
             >
-              Free Trial
+              Teste gratis
             </a>
           </nav>
         </div>

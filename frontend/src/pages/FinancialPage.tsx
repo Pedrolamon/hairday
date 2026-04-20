@@ -55,7 +55,7 @@ export default function Financial () {
   const [formLoading, setFormLoading] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [categoryFilter, setCategoryFilter] = useState('');
-  const [allCategories, setAllCategories] = useState(new Set<string>())
+  const [allCategories, setTodosCategories] = useState(new Set<string>())
   
   const amountInputRef = useRef<HTMLInputElement>(null);
 
@@ -86,7 +86,7 @@ export default function Financial () {
                 categories.add(r.category);
             }
         });
-        setAllCategories(categories);
+        setTodosCategories(categories);
     }
 }, [report]);
 
@@ -128,11 +128,11 @@ export default function Financial () {
 
 
   const handleDelete = async (id: number) => {
-    if (!window.confirm('Are you sure you want to remove this record?')) return;
+    if (!window.confirm('Tem certeza que deseja remover este registro?')) return;
     setLoading(true); 
     try {
       await api.delete(`/financial/${id}`,); 
-      showMessage('Record removed successfully!', 'success');
+      showMessage('Registro removido com sucesso!', 'success');
       fetchReport();
     } catch (e: any) {
       showMessage(e.message, 'error');
@@ -146,12 +146,12 @@ export default function Financial () {
     setFormLoading(true);
 
     if (!form.date) {
-      showMessage('Date is required.', 'error');
+      showMessage('Data obrigatoria.', 'error');
       setFormLoading(false);
       return;
     }
     if (Number(form.amount) <= 0) {
-      showMessage('Value must be greater than zero.', 'error');
+      showMessage('O valor deve ser maior que zero.', 'error');
       setFormLoading(false);
       return;
     }
@@ -168,7 +168,7 @@ export default function Financial () {
     }
       setForm({ type: 'income', amount: '', description: '', date: '', category: '' });
       setEditingId(null);
-      showMessage(editingId ? 'Registration updated successfully!' : 'Registration launched successfully!', 'success');
+      showMessage(editingId ? 'Registro atualizado com sucesso!' : 'Registro lancado com sucesso!', 'success');
       fetchReport();
     } catch (e: any) {
       showMessage(e.message, 'error');
@@ -195,13 +195,13 @@ export default function Financial () {
         <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
           <h2 className="text-3xl font-bold mb-6 text-gray-900 flex items-center gap-2">
             <DollarSign className="w-8 h-8" />
-            Manage Finances
+            Gerenciar Financeiro
           </h2>
 
           <form onSubmit={handleFormSubmit} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end mb-6">
             <div className="flex flex-col">
               <label htmlFor="type" className="text-sm text-gray-600 mb-1">
-                Type
+                Tipo
               </label>
               <select
                 id="type"
@@ -210,13 +210,13 @@ export default function Financial () {
                 value={form.type}
                 onChange={handleFormChange}
               >
-                <option value="income">Revenue</option>
-                <option value="expense">Expense</option>
+                <option value="income">Receita</option>
+                <option value="expense">Despesa</option>
               </select>
             </div>
             <div className="flex flex-col">
               <label htmlFor="amount" className="text-sm text-gray-600 mb-1">
-                Value
+                Valor
               </label>
               <input
                 ref={amountInputRef}
@@ -234,14 +234,14 @@ export default function Financial () {
             </div>
             <div className="flex flex-col">
               <label htmlFor="category" className="text-sm text-gray-600 mb-1">
-                Category
+                Categoria
               </label>
               <input
                 id="category"
                 name="category"
                 type="text"
                 className="border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Ex: Salary, Material, Rent"
+                placeholder="Ex: Salario, Material, Aluguel"
                 value={form.category}
                 onChange={handleFormChange}
                 required
@@ -263,14 +263,14 @@ export default function Financial () {
             </div>
             <div className="flex flex-col lg:col-span-3">
               <label htmlFor="description" className="text-sm text-gray-600 mb-1">
-                Description (optional)
+                Descricao (opcional)
               </label>
               <input
                 id="description"
                 name="description"
                 type="text"
                 className="border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Detailed record description"
+                placeholder="Descricao detalhada do registro"
                 value={form.description}
                 onChange={handleFormChange}
               />
@@ -285,7 +285,7 @@ export default function Financial () {
                     setEditingId(null);
                   }}
                 >
-                  Cancel
+                  Cancelar
                 </button>
               )}
               <button
@@ -308,24 +308,24 @@ export default function Financial () {
           <div className="bg-gray-50 rounded-lg p-4 mb-8 flex flex-col md:flex-row items-center gap-4 border border-gray-200">
             <h4 className="font-semibold text-sm text-gray-600 flex items-center gap-2">
               <Search className="w-4 h-4" />
-              Filter by date:
+              Filtrar por data:
             </h4>
             <div className="flex items-center gap-2">
              
-            <label htmlFor="categoryFilter" className="sr-only">Filter by Category</label>
+            <label htmlFor="categoryFilter" className="sr-only">Filtrar por Categoria</label>
             <select
               id="categoryFilter"
               className="border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
             >
-              <option value="">All Categories</option>
+              <option value="">Todos Categories</option>
               {Array.from(allCategories).map(cat => (
                 <option key={cat} value={cat}>{cat}</option>
               ))}
             </select>
 
-              <label htmlFor="startDate" className="sr-only">Start Date</label>
+              <label htmlFor="startDate" className="sr-only">Data Inicial</label>
               <input
                 id="startDate"
                 type="date"
@@ -334,7 +334,7 @@ export default function Financial () {
                 onChange={(e) => setStartDate(e.target.value)}
               />
               <span className="text-gray-500 text-sm">until</span>
-              <label htmlFor="endDate" className="sr-only">End Date</label>
+              <label htmlFor="endDate" className="sr-only">Data Final</label>
               <input
                 id="endDate"
                 type="date"
@@ -371,7 +371,7 @@ export default function Financial () {
                 <div className="bg-green-100 rounded-lg p-5 shadow-sm flex items-center gap-4">
                   <TrendingUp className="w-10 h-10 text-green-600" />
                   <div>
-                    <div className="text-green-700 font-semibold text-sm">Total Revenue</div>
+                    <div className="text-green-700 font-semibold text-sm">Total Receita</div>
                     <div className="text-3xl font-bold text-green-900">$ {report.totalReceitas.toFixed(2)}</div>
                   </div>
                 </div>

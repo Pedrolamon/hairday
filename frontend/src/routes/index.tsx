@@ -8,7 +8,7 @@ import BarberRoutesWithLayout from "../routes/RoutesWithLayout";
 
 // Pages
 import LoginPage from "../pages/LoginPage";
-import Register from "../pages/Register";
+import Cadastrar from "../pages/Register";
 import  Index  from "../pages/HomePage";
 import Dashboard from "../pages/DashboardPage"
 import Agenda from "../pages/AgendaPage"
@@ -34,7 +34,7 @@ const publicRoutes = [
   },
   {
   path: "/register",
-  element: <Register/>
+  element: <Cadastrar/>
   },
   {
     path: "/",

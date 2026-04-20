@@ -114,7 +114,7 @@ export default function NotificationPanel() {
         setNotifications(prev =>
             prev.map(n => (n.id === id ? { ...n, read: true } : n))
         );
-        showMessage('Notification marked as read!');
+        showMessage('Notificacao marcada como lida!');
 
         try {
             await api.put(`/notifications/history/${id}/read`,);
@@ -123,13 +123,13 @@ export default function NotificationPanel() {
             setNotifications(prev =>
                 prev.map(n => (n.id === id ? { ...n, read: false } : n))
             );
-            showMessage('Error marking as read. Please try again.', 5000);
+            showMessage('Erro ao marcar como lida. Tente novamente.', 5000);
         }
     };
 
     const deleteNotification = async (id: number) => {
         setRemoving(prev => new Set(prev).add(id));
-        showMessage('Notification deleted!');
+        showMessage('Notificacao excluida!');
 
         try {
             await api.delete(`/notifications/history/${id}`);
@@ -148,34 +148,34 @@ export default function NotificationPanel() {
                 next.delete(id);
                 return next;
             });
-            showMessage('Error deleting notification. Please try again..', 5000);
+            showMessage('Erro ao excluir notificacao. Tente novamente.', 5000);
         }
     };
 
-    const markAllAsRead = async () => {
+    const markTodosAsRead = async () => {
         setActionLoading(true);
         try {
             await api.put('/notifications/history/mark-all-read',);
             await fetchNotifications();
-            showMessage('All notifications marked as read!');
+            showMessage('Todas as notificacoes foram marcadas como lidas!');
         } catch (error) {
             console.error("Erro ao marcar todas como lidas:", error);
-            showMessage('Error processing the action. Please try again..', 5000);
+            showMessage('Erro ao processar a acao. Tente novamente.', 5000);
         } finally {
             setActionLoading(false);
         }
     };
 
-    const deleteAll = async () => {
-        if (!window.confirm('Are you sure you want to delete all notifications?')) return;
+    const deleteTodos = async () => {
+        if (!window.confirm('Tem certeza que deseja excluir todas as notificacoes?')) return;
         setActionLoading(true);
         try {
             await api.delete('/notifications/history/delete-all',);
             await fetchNotifications();
-            showMessage('All notifications deleted!');
+            showMessage('Todas as notificacoes foram excluidas!');
         } catch (error) {
             console.error("Error deleting all:", error);
-            showMessage('Error processing the action. Please try again.', 5000);
+            showMessage('Erro ao processar a acao. Tente novamente.', 5000);
         } finally {
             setActionLoading(false);
         }
@@ -203,8 +203,8 @@ export default function NotificationPanel() {
         <div className="p-4 md:p-8 max-w-4xl mx-auto bg-white rounded-2xl shadow-xl">
             {/* Cabeçalho e Título */}
             <div className="mb-6 border-b border-gray-200 pb-4">
-                <h2 className="text-3xl font-extrabold text-gray-800">Notifications</h2>
-                <p className="text-sm text-gray-500 mt-1">Manage your alert history and news.</p>
+                <h2 className="text-3xl font-extrabold text-gray-800">Notificacoes</h2>
+                <p className="text-sm text-gray-500 mt-1">Gerencie seu histórico de alertas e novidades.</p>
             </div>
 
             {/* Mensagem de Feedback */}
@@ -218,7 +218,7 @@ export default function NotificationPanel() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                 <input
                     type="text"
-                    placeholder="Search..."
+                    placeholder="Buscar..."
                     value={search}
                     onChange={e => setSearch(e.target.value)}
                     className="flex-1 px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
@@ -229,25 +229,25 @@ export default function NotificationPanel() {
                         onChange={e => { setFilter(e.target.value as any); setPage(1); }}
                         className="px-4 py-2 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
                     >
-                        <option value="all">All</option>
-                        <option value="unread">unread</option>
-                        <option value="read">read</option>
+                        <option value="all">Todos</option>
+                        <option value="unread">nao lidas</option>
+                        <option value="read">lidas</option>
                     </select>
                     <button
                         type="button"
-                        onClick={markAllAsRead}
+                        onClick={markTodosAsRead}
                         disabled={actionLoading}
                         className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                     >
-                        {actionLoading ? 'Wait...' : 'Mark all as read'}
+                        {actionLoading ? 'Aguarde...' : 'Marcar todas como lidas'}
                     </button>
                     <button
                         type="button"
-                        onClick={deleteAll}
+                        onClick={deleteTodos}
                         disabled={actionLoading}
                         className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                     >
-                        {actionLoading ? 'Wait...' : 'Delete all'}
+                        {actionLoading ? 'Aguarde...' : 'Excluir todas'}
                     </button>
                 </div>
             </div>
@@ -256,11 +256,11 @@ export default function NotificationPanel() {
             {loading ? (
                 <div className="text-center py-10 text-gray-500">
                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-500 mx-auto"></div>
-                    <p className="mt-2">Loading...</p>
+                    <p className="mt-2">Carregando...</p>
                 </div>
             ) : filteredNotifications.length === 0 ? (
                 <div className="text-center py-10 text-gray-500 border-t border-gray-200">
-                    No notifications found.
+                    Nenhuma notificacao encontrada.
                 </div>
             ) : (
                 <>
@@ -288,14 +288,14 @@ export default function NotificationPanel() {
                                             onClick={() => markAsRead(n.id)}
                                             className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm"
                                         >
-                                            Mark as read
+                                            Marcar como lida
                                         </button>
                                     )}
                                     <button
                                         onClick={() => deleteNotification(n.id)}
                                         className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors text-sm"
                                     >
-                                        Delete
+                                        Excluir
                                     </button>
                                 </div>
                             </li>
@@ -310,9 +310,9 @@ export default function NotificationPanel() {
                                 onClick={() => setPage(p => Math.max(1, p - 1))}
                                 disabled={page === 1}
                             >
-                                Previous
+                                Anterior
                             </button>
-                            <span className="text-lg font-semibold">Page {page} of {totalPages}</span>
+                            <span className="text-lg font-semibold">Pagina {page} de {totalPages}</span>
                             <button
                                 className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                 onClick={() => setPage(p => p + 1)}

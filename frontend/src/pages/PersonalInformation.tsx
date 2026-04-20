@@ -3,7 +3,7 @@ import { useAuth } from "../hooks/use-auth";
 import {
   getPersonalInformation,
   updatePersonalInformation,
-  updateBusinessName,
+  updateBusinessNome,
   updateWhatsAppMessage,
   updateWorkSchedule
 } from "../api/personalInformation";   
@@ -38,7 +38,7 @@ export default function PersonalInformation() {
     }
   };
 
-  const handleSaveBusinessName = async () => {
+  const handleSalvarBusinessNome = async () => {
     if (!personalInfo.businessname?.trim()) return;
 
     setSaving(true);
@@ -53,7 +53,7 @@ export default function PersonalInformation() {
     }
   };
 
-  const handleSaveMessage = async () => {
+  const handleSalvarMessage = async () => {
     if (!personalInfo.menssage?.trim()) return;
 
     setSaving(true);
@@ -67,7 +67,7 @@ export default function PersonalInformation() {
     }
   };
 
-  const handleSaveSchedule = async () => {
+  const handleSalvarSchedule = async () => {
     setSaving(true);
     try {
       await updatePersonalInformation({
@@ -105,7 +105,7 @@ export default function PersonalInformation() {
   };
 
   if (isLoading || loading) {
-    return <div>Loading user information...</div>;
+    return <div>Carregando informações do usuário...</div>;
   }
 
   if (!user) {
@@ -122,7 +122,7 @@ export default function PersonalInformation() {
         <div className="flex items-center gap-3">
           <CircleUser className="h-6 w-6 text-gray-500 dark:text-gray-400" />
           <div className="flex flex-col">
-            <span className="text-sm text-gray-500 dark:text-gray-400">Name</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Nome</span>
             <span className="text-lg font-semibold text-gray-800 dark:text-gray-100">
               {user.name}
             </span>
@@ -153,7 +153,7 @@ export default function PersonalInformation() {
           <div className="flex items-center gap-3">
             <Phone className="h-6 w-6 text-gray-500 dark:text-gray-400" />
             <div className="flex flex-col">
-              <span className="text-sm text-gray-500 dark:text-gray-400">Phone</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">Telefone</span>
               <span className="text-lg font-semibold text-gray-800 dark:text-gray-100">
                 {user.phone}
               </span>
@@ -167,7 +167,7 @@ export default function PersonalInformation() {
 
         <div className="flex flex-col flex-1">
           <label htmlFor="barber-name" className="text-lg mb-2 font-medium text-gray-700 dark:text-gray-300">
-            Barber Shop Name
+            Barber Shop Nome
           </label>
           <input
             type="text"
@@ -181,11 +181,11 @@ export default function PersonalInformation() {
 
         <button
           type="button"
-          onClick={handleSaveBusinessName}
+          onClick={handleSalvarBusinessNome}
           disabled={saving}
           className="bg-blue-500 text-white px-3 py-2 rounded-xl font-semibold hover:bg-blue-600 transition disabled:opacity-50"
         >
-          {saving ? "Saving..." : "Save"}
+          {saving ? "Salvando..." : "Salvar"}
         </button>
       </div>
 
@@ -207,11 +207,11 @@ export default function PersonalInformation() {
 
         <button
           type="button"
-          onClick={handleSaveMessage}
+          onClick={handleSalvarMessage}
           disabled={saving}
           className="bg-blue-500 text-white px-3 py-2 rounded-xl font-semibold hover:bg-blue-600 transition disabled:opacity-50"
         >
-          {saving ? "Saving..." : "Save"}
+          {saving ? "Salvando..." : "Salvar"}
         </button>
       </div>
 
@@ -232,7 +232,7 @@ export default function PersonalInformation() {
             className="bg-blue-500 text-white px-3 py-2 rounded-xl font-semibold hover:bg-blue-600 transition flex items-center gap-2"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copied ? "Copied!" : "Copy"}
+            {copied ? "Copied!" : "Copiar"}
           </button>
         </div>
       </div>
@@ -263,7 +263,7 @@ export default function PersonalInformation() {
             className="bg-green-500 text-white px-3 py-2 rounded-xl font-semibold hover:bg-green-600 transition flex items-center gap-2"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copied ? "Copied!" : "Copy"}
+            {copied ? "Copied!" : "Copiar"}
           </button>
         </div>
       </div>
@@ -299,11 +299,11 @@ export default function PersonalInformation() {
           </div>
           <button
             type="button"
-            onClick={handleSaveSchedule}
+            onClick={handleSalvarSchedule}
             disabled={saving}
             className="bg-blue-500 text-white px-4 py-2 mt-4 md:mt-6 rounded-xl font-semibold hover:bg-blue-600 transition self-end w-full md:w-auto disabled:opacity-50"
           >
-            {saving ? "Saving..." : "Save"}
+            {saving ? "Salvando..." : "Salvar"}
           </button>
         </div>
 
